@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      optic-control — цифровизация ЖКХ без замены механических счётчиков
+    </title>
+    <meta
+      name="description"
+      content="ОПТИК-КОНТРОЛЬ: программно-аппаратный комплекс оптического распознавания показаний механических приборов учёта энергоресурсов."
+    />
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-nometer" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 12l3-3M3 3l18 18" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </symbol>
+        <symbol id="i-ruble" viewBox="0 0 24 24">
+          <path d="M8 20V5h5a4 4 0 010 8H7M6 17h8" />
+        </symbol>
+        <symbol id="i-cam" viewBox="0 0 24 24">
+          <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+          <circle cx="12" cy="13" r="3.5" />
+        </symbol>
+        <symbol id="i-cloud" viewBox="0 0 24 24">
+          <path d="M7 18a4 4 0 01-.5-8 6 6 0 0111.5 1.5A3.5 3.5 0 0117 18z" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-db" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="6" rx="7" ry="3" />
+          <path
+            d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"
+          />
+        </symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24">
+          <path d="M3 12V4h8l10 10-8 8z" />
+          <circle cx="7.5" cy="8.5" r="1" />
+        </symbol>
+        <symbol id="i-plug" viewBox="0 0 24 24">
+          <path d="M8 3v5M16 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4" />
+        </symbol>
+        <symbol id="i-size" viewBox="0 0 24 24">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+          <rect x="9" y="9" width="6" height="6" />
+        </symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24">
+          <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" />
+        </symbol>
+        <symbol id="i-magnet" viewBox="0 0 24 24">
+          <path d="M6 3v8a6 6 0 0012 0V3h-4v8a2 2 0 01-4 0V3zM6 7h4M14 7h4" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" />
+        </symbol>
+        <symbol id="i-school" viewBox="0 0 24 24">
+          <path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5" />
+        </symbol>
+        <symbol id="i-kid" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" />
+        </symbol>
+        <symbol id="i-hosp" viewBox="0 0 24 24">
+          <rect x="4" y="4" width="16" height="16" rx="3" />
+          <path d="M12 8v8M8 12h8" />
+        </symbol>
+        <symbol id="i-admin" viewBox="0 0 24 24">
+          <path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6" />
+        </symbol>
+        <symbol id="i-drop" viewBox="0 0 24 24">
+          <path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z" />
+        </symbol>
+        <symbol id="i-uk" viewBox="0 0 24 24">
+          <rect x="5" y="3" width="14" height="18" rx="1" />
+          <path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4" />
+        </symbol>
+        <symbol id="i-ric" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="12" rx="2" />
+          <path d="M8 20h8M12 16v4M7 12l3-3 3 2 4-4" />
+        </symbol>
+        <symbol id="i-house" viewBox="0 0 24 24">
+          <path d="M3 11l9-8 9 8M5 10v10h14V10" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="M5 12l5 5 9-10" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 7l9 6 9-6" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="#top"
+          ><img
+            src="assets/logo.png"
+            alt=""
+            width="36"
+            height="36"
+          />optic-control</a
+        >
+        <button class="burger" aria-label="Меню" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+        <nav class="menu" id="menu">
+          <a href="#problem">Проблема</a><a href="#solution">Решение</a
+          ><a href="#results">Результаты</a
+          ><a href="#advantages">Преимущества</a><a href="#compare">Сравнение</a
+          ><a href="#audience">Потребители</a><a href="#contacts">Контакты</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <h1>
+              ОПТИК-КОНТРОЛЬ:<span
+                >цифровизация ЖКХ без замены механических счётчиков</span
+              >
+            </h1>
+            <p class="lead">
+              Устройство фотографирует циферблат вашего счётчика, облако
+              распознаёт цифры — показания приходят в систему учёта
+              автоматически.
+            </p>
+            <div class="actions">
+              <a class="btn" href="#solution">Как это работает</a
+              ><a class="btn ghost" href="#contacts">Связаться с нами</a>
+            </div>
+          </div>
+          <div class="meter">
+            <div class="dial">
+              <img
+                src="assets/s1.webp"
+                alt="Циферблат счётчика воды «Бетар СГВ-15»"
+              />
+            </div>
+            <div class="odo" id="odo" aria-label="Распознанное показание"></div>
+            <p class="odo-cap">Показание счётчика, м³ — считано комплексом</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="problem" class="alt">
+        <div class="wrap">
+          <h2>
+            Низкий уровень автоматизации учёта энергоресурсов на муниципальных
+            объектах
+          </h2>
+          <div class="cols">
+            <div>
+              <p>
+                Правительством РФ выявлена общая для большинства регионов
+                проблема ЖКХ — низкий уровень автоматизации сбора и контроля
+                показаний энергоресурсов на муниципальных объектах. Принят ФЗ
+                №522, обязывающий внедрять интеллектуальные системы учёта (ИСУ):
+                с 2025 года — в госучреждениях и на промышленных предприятиях, с
+                2027 года — в жилом фонде.
+              </p>
+              <p>
+                Однако переход на ИСУ дорог: стоимость «умного счётчика» для
+                общедомовых приборов достигает 60 000 ₽, требуется демонтаж
+                старого прибора, установка нового и повторная опрессовка труб.
+                Для школ, больниц, детских садов и муниципальных предприятий
+                такие расходы зачастую неподъёмны.
+              </p>
+              <ul class="pains">
+                <li>
+                  <svg class="ic"><use href="#i-nometer" /></svg>Демонтаж
+                  старого счётчика и опрессовка труб
+                </li>
+                <li>
+                  <svg class="ic"><use href="#i-clock" /></svg>Ручной сбор
+                  показаний отнимает время
+                </li>
+                <li>
+                  <svg class="ic"><use href="#i-ruble" /></svg>Затраты,
+                  неподъёмные для бюджетных учреждений
+                </li>
+              </ul>
+            </div>
+            <div class="stats">
+              <div class="stat">
+                <b>до 60 000 ₽</b
+                ><span>стоимость одного «умного счётчика»</span>
+              </div>
+              <div class="stat">
+                <b>480 000</b
+                ><span
+                  >общедомовых приборов учёта воды требуют оснащения ИСУ с 2027
+                  года</span
+                >
+              </div>
+              <div class="law">
+                <i>2025</i><span>госучреждения и промышленные предприятия</span
+                ><i>2027</i><span>жилой фонд</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="solution">
+        <div class="wrap">
+          <h2>Решение, которое не требует замены счётчиков</h2>
+          <div class="cols">
+            <div>
+              <p>
+                Мы разработали программно-аппаратный комплекс (ПАК) оптического
+                распознавания показаний механических приборов учёта
+                энергоресурсов. Комплекс устанавливается непосредственно на
+                существующий прибор учёта, периодически фотографирует циферблат,
+                передаёт изображение на облачный сервер, где ресурсоэффективный
+                алгоритм распознаёт показания и передаёт их в цифровом виде в
+                систему учёта заказчика.
+              </p>
+              <p>
+                Решение не требует дорогостоящего вмешательства в энергетические
+                сети, демонтажа счётчиков и повторной опрессовки труб. Комплекс
+                состоит из двух частей: устройства-считывателя, закрепляемого на
+                приборе учёта, и облачного сервиса, выполняющего распознавание,
+                верификацию, хранение и передачу данных.
+              </p>
+            </div>
+            <img
+              class="shot"
+              src="assets/scheme.webp"
+              alt="Аппаратная и программная части комплекса"
+              loading="lazy"
+            />
+          </div>
+          <ol class="flow">
+            <li>
+              <svg class="ic"><use href="#i-cam" /></svg
+              ><b>Фотофиксация</b>Считыватель снимает циферблат
+            </li>
+            <li>
+              <svg class="ic"><use href="#i-cloud" /></svg
+              ><b>Передача</b>Изображение уходит в облако
+            </li>
+            <li>
+              <svg class="ic"><use href="#i-eye" /></svg
+              ><b>Распознавание</b>Алгоритм читает и верифицирует цифры
+            </li>
+            <li>
+              <svg class="ic"><use href="#i-db" /></svg><b>Учёт</b>Показания
+              попадают в систему заказчика
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="results" class="blue">
+        <div class="wrap">
+          <h2>Достигнутые результаты</h2>
+          <ul class="done">
+            <li>
+              <svg class="ic"><use href="#i-check" /></svg>
+              <p>
+                Разработан программный алгоритм распознавания показаний
+                механических приборов учёта. Он реализован как микросервис
+                облачного сервера: на входе получает изображение и метаданные
+                (тип прибора, данные автокалибровки), на выходе возвращает
+                числовые значения показаний. Работоспособность проверена на
+                счётчике воды «Бетар СГВ-15».
+              </p>
+            </li>
+            <li>
+              <svg class="ic"><use href="#i-check" /></svg>
+              <p>
+                Смоделированы и изготовлены составные части
+                устройства-считывателя: 3D-модель, корпус, кронштейн крепления,
+                детали подсветки и крепёж. Функциональный образец напечатан по
+                технологии FDM.
+              </p>
+            </li>
+            <li>
+              <svg class="ic"><use href="#i-check" /></svg>
+              <p>
+                Разработана электрическая схема, спроектирована топология
+                печатной платы, подобрана электронная компонентная база.
+              </p>
+            </li>
+            <li>
+              <svg class="ic"><use href="#i-check" /></svg>
+              <p>
+                Создан образец ПАК: считыватель и облачный сервис выполняют
+                фотофиксацию, передачу изображения, распознавание, верификацию и
+                передачу данных в систему учёта заказчика.
+              </p>
+            </li>
+            <li class="field">
+              <svg class="ic"><use href="#i-check" /></svg>
+              <p>
+                <strong
+                  >Полевые испытания в детском саду города Ульяновск.</strong
+                >
+                Подтверждена работа фотофиксации, распознавания и передачи
+                показаний; выявлены проблемы считывателя с питанием и выработаны
+                рекомендации по их устранению.
+              </p>
+            </li>
+          </ul>
+
+          <h3>Как алгоритм читает циферблат</h3>
+          <div class="steps" id="steps">
+            <div class="tabs" role="tablist">
+              <button role="tab" aria-selected="true" data-i="1">
+                Исходный снимок
+              </button>
+              <button role="tab" data-i="2">Первичная обработка</button>
+              <button role="tab" data-i="3">Бинаризация</button>
+              <button role="tab" data-i="4">Выравнивание</button>
+              <button role="tab" data-i="5">Распознавание</button>
+            </div>
+            <figure>
+              <img id="step-img" src="assets/s1.webp" alt="" />
+              <figcaption id="step-cap">
+                Исходный снимок циферблата прибора учёта
+              </figcaption>
+            </figure>
+          </div>
+
+          <h3>Устройство-считыватель</h3>
+          <div class="cols dev">
+            <img
+              class="shot"
+              src="assets/dev-assembled.webp"
+              alt="3D-модель считывателя на счётчике воды"
+              loading="lazy"
+            />
+            <div class="specs">
+              <div><b>90×90×45</b><span>мм — габариты</span></div>
+              <div><b>80</b><span>г — вес</span></div>
+              <div><b>FDM</b><span>функциональный образец напечатан</span></div>
+            </div>
+          </div>
+          <div class="gal">
+            <figure>
+              <img src="assets/dev-front.webp" alt="" loading="lazy" />
+              <figcaption>3D-модель, вид спереди</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/dev-explode.webp" alt="" loading="lazy" />
+              <figcaption>Состав корпуса</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/photo-top.webp" alt="" loading="lazy" />
+              <figcaption>Образец, вид сверху</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/photo-bottom.webp" alt="" loading="lazy" />
+              <figcaption>Образец, вид снизу</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="advantages">
+        <div class="wrap">
+          <h2>Чем мы лучше?!</h2>
+          <div class="grid3 adv">
+            <article>
+              <svg class="ic"><use href="#i-tag" /></svg>
+              <h3>Низкая стоимость оборудования</h3>
+              <p>
+                Распознавание выполняется в облаке, поэтому дорогостоящий
+                процессор на устройстве не нужен.
+              </p>
+            </article>
+            <article>
+              <svg class="ic"><use href="#i-plug" /></svg>
+              <h3>Недорогое внедрение</h3>
+              <p>
+                Не нужно вмешиваться в энергетические сети, демонтировать
+                счётчики и опрессовывать трубы.
+              </p>
+            </article>
+            <article>
+              <svg class="ic"><use href="#i-size" /></svg>
+              <h3>Малые габариты</h3>
+              <p>
+                Короткофокусная камера и компактная электроника: 90×90×45 мм,
+                вес 80 г.
+              </p>
+            </article>
+            <article>
+              <svg class="ic"><use href="#i-layers" /></svg>
+              <h3>Универсальность</h3>
+              <p>
+                Крепится на счётчики ХВС и ГВС со стандартным циферблатом
+                диаметром 64 мм.
+              </p>
+            </article>
+            <article>
+              <svg class="ic"><use href="#i-magnet" /></svg>
+              <h3>Простой монтаж</h3>
+              <p>
+                Основание — на вспененный двусторонний скотч, основная часть —
+                на магниты; её легко снять для визуального контроля.
+              </p>
+            </article>
+            <article>
+              <svg class="ic"><use href="#i-shield" /></svg>
+              <h3>Соответствие ФЗ</h3>
+              <p>
+                Характеристики и варианты применения устройства отвечают
+                требованиям законодательства.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="compare" class="alt">
+        <div class="wrap">
+          <h2>Сравнение с конкурентами</h2>
+          <p class="intro">
+            На рынке есть аналоги, но их функционал часто ограничен приборами
+            определённых типов (например, импульсными счётчиками) или
+            одним-двумя ресурсами (вода и/или газ). Зарубежные аналоги
+            существенно дороже предлагаемого решения.
+          </p>
+          <div
+            class="tbl"
+            tabindex="0"
+            role="region"
+            aria-label="Таблица сравнения"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>«Ватериус»</th>
+                  <th>Контроллер «SAURES R1»</th>
+                  <th>«Акцент СПС-2»</th>
+                  <th>Canaan</th>
+                  <th>«XemReader»</th>
+                  <th class="us">Предлагаемое решение</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Принцип действия</th>
+                  <td>
+                    Считывание импульсов и автоматическая передача данных по
+                    Wi-Fi
+                  </td>
+                  <td>
+                    Дистанционный сбор показаний по Wi-Fi и передача на облачный
+                    сервер
+                  </td>
+                  <td>
+                    Оптическое GPRS-сканирование, отправка изображения на
+                    web-сервер, распознавание цифр и сохранение в базу
+                  </td>
+                  <td>
+                    Фотофиксация показаний с отправкой на устройство
+                    пользователя
+                  </td>
+                  <td>
+                    Фиксация в заданные моменты времени потребления всех видов
+                    энергоресурсов
+                  </td>
+                  <td class="us">
+                    Фотофиксация, отправка на сервер, оптическое распознавание и
+                    передача пользователю
+                  </td>
+                </tr>
+                <tr>
+                  <th>Тип прибора учёта</th>
+                  <td>Механические счётчики воды импульсного типа</td>
+                  <td>Импульсные счётчики воды, газа и электроэнергии</td>
+                  <td>Механические счётчики воды и газа</td>
+                  <td>Все типы механических счётчиков</td>
+                  <td>Все типы механических счётчиков</td>
+                  <td class="us">Все типы механических счётчиков</td>
+                </tr>
+                <tr>
+                  <th>Соответствие законодательству</th>
+                  <td><span class="tag no">Не соответствует</span></td>
+                  <td><span class="tag ok">Соответствует</span></td>
+                  <td><span class="tag ok">Соответствует</span></td>
+                  <td><span class="tag na">Не сертифицировалось</span></td>
+                  <td><span class="tag na">Не сертифицировалось</span></td>
+                  <td class="us"><span class="tag ok">Соответствует</span></td>
+                </tr>
+                <tr class="price">
+                  <th>Стоимость</th>
+                  <td>5 000 ₽</td>
+                  <td>7 000 ₽</td>
+                  <td>15 000 ₽</td>
+                  <td>19 000 ₽</td>
+                  <td>30 000 ₽</td>
+                  <td class="us">3 000 – 5 000 ₽</td>
+                </tr>
+                <tr>
+                  <th>Страна-производитель</th>
+                  <td>Россия</td>
+                  <td>Россия</td>
+                  <td>Россия</td>
+                  <td>Китай</td>
+                  <td>Швейцария</td>
+                  <td class="us">Россия</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="audience">
+        <div class="wrap">
+          <h2>Для кого мы создаём наше решение</h2>
+          <p class="intro">
+            Муниципальные учреждения и промышленные объекты, которые хотят
+            автоматизировать сбор и контроль показаний энергоресурсов без
+            дорогостоящей замены счётчиков и переоснащения узлов учёта.
+          </p>
+          <div class="grid3 seg">
+            <article>
+              <h3><i>B2G</i>Госсектор</h3>
+              <ul>
+                <li>
+                  <svg class="ic"><use href="#i-school" /></svg>Школы<b
+                    >~53 500</b
+                  >
+                </li>
+                <li>
+                  <svg class="ic"><use href="#i-kid" /></svg>Дошкольные
+                  организации<b>~58 000</b>
+                </li>
+                <li>
+                  <svg class="ic"><use href="#i-hosp" /></svg>Больницы и
+                  учреждения здравоохранения<b>~5 065</b>
+                </li>
+                <li>
+                  <svg class="ic"><use href="#i-admin" /></svg>Городские и
+                  муниципальные администрации<b>~19 675</b>
+                </li>
+              </ul>
+            </article>
+            <article>
+              <h3><i>B2B</i>Бизнес</h3>
+              <ul>
+                <li>
+                  <svg class="ic"><use href="#i-drop" /></svg>Ресурсоснабжающие
+                  организации<b>~50 000</b>
+                </li>
+                <li>
+                  <svg class="ic"><use href="#i-ric" /></svg
+                  >Расчётно-информационные центры<b>~2 500</b>
+                </li>
+                <li>
+                  <svg class="ic"><use href="#i-uk" /></svg>Управляющие
+                  компании, ТСЖ и ЖСК<b>~65 000</b>
+                </li>
+              </ul>
+            </article>
+            <article>
+              <h3><i>B2C</i>Жилой фонд</h3>
+              <p>
+                Частные лица в жилых домах и квартирах. Общедомовые приборы
+                учёта воды:
+              </p>
+              <ul>
+                <li>
+                  <svg class="ic"><use href="#i-house" /></svg>Холодное
+                  водоснабжение<b>~480 000</b>
+                </li>
+                <li>
+                  <svg class="ic"><use href="#i-house" /></svg>Отопление<b
+                    >~440 000</b
+                  >
+                </li>
+                <li>
+                  <svg class="ic"><use href="#i-house" /></svg>Горячее
+                  водоснабжение<b>~285 000</b>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacts" class="cta">
+        <div class="wrap cols">
+          <div>
+            <h2>
+              Давайте вместе делать учёт энергоресурсов точным и доступным!
+            </h2>
+            <p>
+              Мы открыты к сотрудничеству с инвесторами, производителями и
+              партнёрами.
+            </p>
+          </div>
+          <div class="person">
+            <img
+              src="assets/person.webp"
+              alt="Кирилл Ченакин"
+              width="96"
+              height="96"
+              loading="lazy"
+            />
+            <div>
+              <h3>Кирилл Ченакин</h3>
+              <p>Руководитель проекта, инженер-конструктор</p>
+              <a class="btn" href="mailto:optical_control@mail.ru"
+                ><svg class="ic"><use href="#i-mail" /></svg
+                >optical_control@mail.ru</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+<footer>
+  <div class="wrap">
+
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img src="assets/logo.png" alt="" width="36" height="36">optic-control
+        </a>
+        <p>Программно-аппаратный комплекс оптического распознавания показаний механических приборов учёта — цифровизация ЖКХ без замены счётчиков.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Разделы</h4>
+        <nav aria-label="Навигация по разделам">
+          <a href="#problem">Проблема</a>
+          <a href="#solution">Решение</a>
+          <a href="#results">Результаты</a>
+          <a href="#advantages">Преимущества</a>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <h4>Проект</h4>
+        <nav aria-label="Навигация по проекту">
+          <a href="#compare">Сравнение</a>
+          <a href="#audience">Потребители</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <p><b>Кирилл Ченакин</b>Руководитель проекта, инженер-конструктор</p>
+        <a class="mail" href="mailto:optical_control@mail.ru">optical_control@mail.ru</a>
+      </div>
+    </div>
+
+    <div class="footer-grant">
+      <p>Проект создан при поддержке Фонда содействия развитию малых форм предприятий в научно-технической сфере в рамках программы «Студенческий стартап» федерального проекта «Платформа университетского технологического предпринимательства».</p>
+      <div class="logos">
+        <img src="assets/logo-fund.png" alt="Фонд содействия инновациям" height="56">
+        <img src="assets/logo-platform.png" alt="Платформа университетского технологического предпринимательства" height="56">
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <small>© 2025 optic-control. Все права защищены.</small>
+      <nav class="footer-legal" aria-label="Правовая информация">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Обработка персональных данных</a>
+      </nav>
+    </div>
+
+  </div>
+</footer>
+    <script src="js/main.js"></script>
+  </body>
+</html>
